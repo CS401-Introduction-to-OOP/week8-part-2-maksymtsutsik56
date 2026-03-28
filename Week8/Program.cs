@@ -4,7 +4,7 @@ class Program
     public static void Main()
     {
         var file = new FileResource("report.txt");
-        var network = new NetworkResource("api.company.local");
+        using var network = new NetworkResource("api.company.local");
         var manager = new ResourceManager<Resource>();
 
         // TODO:
@@ -18,7 +18,12 @@ class Program
         manager.CloseAll();
 
         Console.WriteLine("Done.");
+
+
     }
+
+
+
 }
 
 
